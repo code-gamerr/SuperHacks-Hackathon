@@ -1,0 +1,157 @@
+{
+  "ProfitPilot-Budgets": [
+    {
+      "PutRequest": {
+        "Item": {
+          "budgetId": {"S": "budget-jan-001"},
+          "month": {"S": "2025-01"},
+          "department": {"S": "Engineering"},
+          "allocated": {"N": "50000"},
+          "spent": {"N": "45000"},
+          "remaining": {"N": "5000"},
+          "utilizationPercent": {"N": "90"},
+          "category": {"S": "Technology"},
+          "owner": {"S": "John Smith"},
+          "status": {"S": "on-track"},
+          "timestamp": {"N": "1730403000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "budgetId": {"S": "budget-jan-002"},
+          "month": {"S": "2025-01"},
+          "department": {"S": "Marketing"},
+          "allocated": {"N": "30000"},
+          "spent": {"N": "28000"},
+          "remaining": {"N": "2000"},
+          "utilizationPercent": {"N": "93"},
+          "category": {"S": "Marketing"},
+          "owner": {"S": "Sarah Johnson"},
+          "status": {"S": "warning"},
+          "timestamp": {"N": "1730403000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "budgetId": {"S": "budget-jan-003"},
+          "month": {"S": "2025-01"},
+          "department": {"S": "Operations"},
+          "allocated": {"N": "25000"},
+          "spent": {"N": "22000"},
+          "remaining": {"N": "3000"},
+          "utilizationPercent": {"N": "88"},
+          "category": {"S": "Operations"},
+          "owner": {"S": "Mike Davis"},
+          "status": {"S": "on-track"},
+          "timestamp": {"N": "1730403000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "budgetId": {"S": "budget-feb-001"},
+          "month": {"S": "2025-02"},
+          "department": {"S": "Engineering"},
+          "allocated": {"N": "50000"},
+          "spent": {"N": "47000"},
+          "remaining": {"N": "3000"},
+          "utilizationPercent": {"N": "94"},
+          "category": {"S": "Technology"},
+          "owner": {"S": "John Smith"},
+          "status": {"S": "warning"},
+          "timestamp": {"N": "1730403000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "budgetId": {"S": "budget-feb-002"},
+          "month": {"S": "2025-02"},
+          "department": {"S": "Marketing"},
+          "allocated": {"N": "30000"},
+          "spent": {"N": "32000"},
+          "remaining": {"N": "-2000"},
+          "utilizationPercent": {"N": "106"},
+          "category": {"S": "Marketing"},
+          "owner": {"S": "Sarah Johnson"},
+          "status": {"S": "over-budget"},
+          "timestamp": {"N": "1730403000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "budgetId": {"S": "budget-feb-003"},
+          "month": {"S": "2025-02"},
+          "department": {"S": "Operations"},
+          "allocated": {"N": "25000"},
+          "spent": {"N": "23500"},
+          "remaining": {"N": "1500"},
+          "utilizationPercent": {"N": "94"},
+          "category": {"S": "Operations"},
+          "owner": {"S": "Mike Davis"},
+          "status": {"S": "warning"},
+          "timestamp": {"N": "1730403000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "budgetId": {"S": "budget-mar-001"},
+          "month": {"S": "2025-03"},
+          "department": {"S": "Engineering"},
+          "allocated": {"N": "52000"},
+          "spent": {"N": "48000"},
+          "remaining": {"N": "4000"},
+          "utilizationPercent": {"N": "92"},
+          "category": {"S": "Technology"},
+          "owner": {"S": "John Smith"},
+          "status": {"S": "warning"},
+          "timestamp": {"N": "1730403000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "budgetId": {"S": "budget-mar-002"},
+          "month": {"S": "2025-03"},
+          "department": {"S": "Marketing"},
+          "allocated": {"N": "32000"},
+          "spent": {"N": "29000"},
+          "remaining": {"N": "3000"},
+          "utilizationPercent": {"N": "90"},
+          "category": {"S": "Marketing"},
+          "owner": {"S": "Sarah Johnson"},
+          "status": {"S": "on-track"},
+          "timestamp": {"N": "1730403000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "budgetId": {"S": "budget-mar-003"},
+          "month": {"S": "2025-03"},
+          "department": {"S": "Operations"},
+          "allocated": {"N": "26000"},
+          "spent": {"N": "24500"},
+          "remaining": {"N": "1500"},
+          "utilizationPercent": {"N": "94"},
+          "category": {"S": "Operations"},
+          "owner": {"S": "Mike Davis"},
+          "status": {"S": "warning"},
+          "timestamp": {"N": "1730403000000"}
+        }
+      }
+    }
+  ]
+}

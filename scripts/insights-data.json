@@ -1,0 +1,84 @@
+{
+  "ProfitPilot-Insights": [
+    {
+      "PutRequest": {
+        "Item": {
+          "insightId": {"S": "insight-001"},
+          "createdAt": {"N": "1730500000000"},
+          "type": {"S": "cost-reduction"},
+          "severity": {"S": "high"},
+          "title": {"S": "High Budget Utilization in Marketing"},
+          "description": {"S": "Marketing department exceeded budget by 6.7% in February 2025, spending $32,000 against allocated $30,000"},
+          "recommendation": {"S": "Review marketing spend allocation and consider increasing budget for Q2 2025 or optimizing campaign costs"},
+          "potentialImpact": {"S": "$2,000 monthly savings or improved budget compliance"},
+          "dataSource": {"S": "budgets"},
+          "ttl": {"N": "1764000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "insightId": {"S": "insight-002"},
+          "createdAt": {"N": "1730499000000"},
+          "type": {"S": "license-optimization"},
+          "severity": {"S": "medium"},
+          "title": {"S": "Underutilized Software Licenses"},
+          "description": {"S": "Analysis shows potential savings from optimizing software license usage across all departments"},
+          "recommendation": {"S": "Conduct license audit and consider downgrading or eliminating unused licenses"},
+          "potentialImpact": {"S": "$5,000-$8,000 annual savings"},
+          "dataSource": {"S": "software"},
+          "ttl": {"N": "1764000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "insightId": {"S": "insight-003"},
+          "createdAt": {"N": "1730498000000"},
+          "type": {"S": "upsell"},
+          "severity": {"S": "medium"},
+          "title": {"S": "Client Growth Opportunity"},
+          "description": {"S": "Top performing clients show consistent growth patterns and may benefit from premium service tiers"},
+          "recommendation": {"S": "Reach out to high-margin clients with upsell proposals for enhanced service packages"},
+          "potentialImpact": {"S": "15-20% revenue increase from top 3 clients"},
+          "dataSource": {"S": "clients"},
+          "ttl": {"N": "1764000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "insightId": {"S": "insight-004"},
+          "createdAt": {"N": "1730497000000"},
+          "type": {"S": "budget-alert"},
+          "severity": {"S": "high"},
+          "title": {"S": "Q1 Spending Trend Increasing"},
+          "description": {"S": "Overall spending shows 2.5% monthly increase trend across all departments. March spending reached $101,500"},
+          "recommendation": {"S": "Implement spending controls and review recurring expenses for optimization opportunities"},
+          "potentialImpact": {"S": "$3,000-$5,000 quarterly savings"},
+          "dataSource": {"S": "budgets"},
+          "ttl": {"N": "1764000000"}
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "insightId": {"S": "insight-005"},
+          "createdAt": {"N": "1730496000000"},
+          "type": {"S": "cost-reduction"},
+          "severity": {"S": "low"},
+          "title": {"S": "Operations Department Efficiency"},
+          "description": {"S": "Operations consistently maintains 94% budget utilization with minimal variance"},
+          "recommendation": {"S": "Use Operations department as best practice model for other departments"},
+          "potentialImpact": {"S": "Improved budget predictability across organization"},
+          "dataSource": {"S": "budgets"},
+          "ttl": {"N": "1764000000"}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,905 @@
+/* Amplify Authenticator Dark Theme - Enhanced ProfitPilot Theme */
+
+/* Root variables for dark theme */
+[data-amplify-authenticator] {
+  --amplify-colors-background-primary: transparent;
+  --amplify-colors-background-secondary: rgba(15, 23, 42, 0.6);
+  --amplify-colors-background-tertiary: rgba(30, 41, 59, 0.4);
+  
+  --amplify-colors-border-primary: rgba(255, 255, 255, 0.1);
+  --amplify-colors-border-secondary: rgba(255, 255, 255, 0.08);
+  --amplify-colors-border-tertiary: rgba(255, 255, 255, 0.05);
+  
+  --amplify-colors-brand-primary-10: rgb(37, 99, 235);
+  --amplify-colors-brand-primary-20: rgb(59, 130, 246);
+  --amplify-colors-brand-primary-40: rgb(96, 165, 250);
+  --amplify-colors-brand-primary-60: rgb(147, 51, 234);
+  --amplify-colors-brand-primary-80: rgb(168, 85, 247);
+  --amplify-colors-brand-primary-90: rgb(192, 132, 252);
+  --amplify-colors-brand-primary-100: rgb(216, 180, 254);
+  
+  --amplify-colors-font-primary: rgb(255, 255, 255);
+  --amplify-colors-font-secondary: rgb(203, 213, 225);
+  --amplify-colors-font-tertiary: rgb(148, 163, 184);
+  --amplify-colors-font-interactive: rgb(147, 197, 253);
+  
+  --amplify-colors-overlay-10: rgba(15, 23, 42, 0.9);
+  --amplify-colors-overlay-20: rgba(15, 23, 42, 0.95);
+  
+  --amplify-radii-small: 0.75rem;
+  --amplify-radii-medium: 1rem;
+  --amplify-radii-large: 1.5rem;
+  
+  --amplify-space-small: 0.75rem;
+  --amplify-space-medium: 1rem;
+  --amplify-space-large: 1.5rem;
+  
+  /* Animation variables */
+  --amplify-animations-duration-fast: 150ms;
+  --amplify-animations-duration-medium: 300ms;
+  --amplify-animations-easing: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global authenticator styling */
+[data-amplify-authenticator] {
+  min-height: 100vh;
+  background: linear-gradient(135deg, 
+    rgb(15, 23, 42) 0%, 
+    rgb(30, 41, 59) 25%, 
+    rgb(51, 65, 85) 50%, 
+    rgb(30, 41, 59) 75%, 
+    rgb(15, 23, 42) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background particles */
+[data-amplify-authenticator]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 25%),
+    radial-gradient(circle at 80% 80%, rgba(147, 51, 234, 0.1) 0%, transparent 25%),
+    radial-gradient(circle at 60% 30%, rgba(96, 165, 250, 0.05) 0%, transparent 25%);
+  animation: particleFloat 20s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes particleFloat {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(30px, -30px) rotate(120deg); }
+  66% { transform: translate(-20px, 20px) rotate(240deg); }
+}
+
+/* Main form container */
+[data-amplify-authenticator] [data-amplify-container] {
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 8px 32px rgba(59, 130, 246, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  width: 100%;
+  max-width: 28rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add brand header */
+[data-amplify-authenticator] [data-amplify-container]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    rgb(37, 99, 235), 
+    rgb(147, 51, 234), 
+    rgb(37, 99, 235));
+  animation: brandGradient 3s ease-in-out infinite;
+}
+
+@keyframes brandGradient {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+/* Router/Header styling */
+[data-amplify-authenticator] [data-amplify-router] {
+  background: transparent;
+  border: none;
+  padding: 2rem 2rem 1rem;
+}
+
+/* Add ProfitPilot branding */
+[data-amplify-authenticator] [data-amplify-router]::before {
+  content: '🚀 ProfitPilot';
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+[data-amplify-authenticator] [data-amplify-router]::after {
+  content: 'AI-Powered Business Intelligence Platform';
+  display: block;
+  font-size: 0.875rem;
+  color: rgb(148, 163, 184);
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Enhanced tabs */
+[data-amplify-authenticator] [data-amplify-router-tabs] {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 0.375rem;
+  backdrop-filter: blur(8px);
+}
+
+[data-amplify-authenticator] [data-amplify-router-tab] {
+  color: rgb(148, 163, 184);
+  border: none;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all var(--amplify-animations-duration-medium) var(--amplify-animations-easing);
+  position: relative;
+  overflow: hidden;
+}
+
+[data-amplify-authenticator] [data-amplify-router-tab]:hover {
+  color: rgb(203, 213, 225);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-amplify-authenticator] [data-amplify-router-tab][data-state="active"] {
+  background: linear-gradient(135deg, rgb(37, 99, 235), rgb(147, 51, 234));
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Form content */
+[data-amplify-authenticator] [data-amplify-form] {
+  background: transparent;
+  padding: 0 2rem 2rem;
+}
+
+/* Enhanced input fields */
+[data-amplify-authenticator] input,
+[data-amplify-authenticator] select {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  transition: all var(--amplify-animations-duration-medium) var(--amplify-animations-easing);
+  position: relative;
+}
+
+[data-amplify-authenticator] input:focus,
+[data-amplify-authenticator] select:focus {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgb(96, 165, 250);
+  outline: none;
+  box-shadow: 
+    0 0 0 3px rgba(96, 165, 250, 0.1),
+    0 4px 12px rgba(96, 165, 250, 0.2);
+  transform: translateY(-1px);
+}
+
+[data-amplify-authenticator] input::placeholder {
+  color: rgb(100, 116, 139);
+}
+
+/* Enhanced labels */
+[data-amplify-authenticator] label {
+  color: rgb(203, 213, 225);
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* Primary action button */
+[data-amplify-authenticator] button[type="submit"],
+[data-amplify-authenticator] button[data-variation="primary"] {
+  background: linear-gradient(135deg, rgb(37, 99, 235), rgb(147, 51, 234));
+  color: white;
+  border: none;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  padding: 0.875rem 1.5rem;
+  font-size: 0.9375rem;
+  transition: all var(--amplify-animations-duration-medium) var(--amplify-animations-easing);
+  box-shadow: 
+    0 4px 12px rgba(37, 99, 235, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+[data-amplify-authenticator] button[type="submit"]:hover,
+[data-amplify-authenticator] button[data-variation="primary"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 20px rgba(37, 99, 235, 0.4),
+    0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+[data-amplify-authenticator] button[type="submit"]:active,
+[data-amplify-authenticator] button[data-variation="primary"]:active {
+  transform: translateY(0);
+}
+
+/* Button loading state */
+[data-amplify-authenticator] button[type="submit"]:disabled,
+[data-amplify-authenticator] button[data-variation="primary"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secondary button */
+[data-amplify-authenticator] button[data-variation="default"] {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1.5rem;
+  transition: all var(--amplify-animations-duration-medium) var(--amplify-animations-easing);
+  backdrop-filter: blur(8px);
+}
+
+[data-amplify-authenticator] button[data-variation="default"]:hover {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+/* Link buttons */
+[data-amplify-authenticator] button[data-variation="link"],
+[data-amplify-authenticator] a {
+  color: rgb(147, 197, 253);
+  text-decoration: none;
+  transition: all var(--amplify-animations-duration-fast) var(--amplify-animations-easing);
+  font-weight: 500;
+}
+
+[data-amplify-authenticator] button[data-variation="link"]:hover,
+[data-amplify-authenticator] a:hover {
+  color: rgb(191, 219, 254);
+  text-decoration: underline;
+}
+
+/* Enhanced error messages */
+[data-amplify-authenticator] [data-amplify-error] {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: rgb(252, 165, 165);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  backdrop-filter: blur(8px);
+  font-size: 0.875rem;
+  margin: 0.5rem 0;
+  position: relative;
+}
+
+[data-amplify-authenticator] [data-amplify-error]::before {
+  content: '⚠️';
+  margin-right: 0.5rem;
+}
+
+/* Success messages */
+[data-amplify-authenticator] [data-amplify-alert][data-variation="success"] {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: rgb(134, 239, 172);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(8px);
+}
+
+[data-amplify-authenticator] [data-amplify-alert][data-variation="success"]::before {
+  content: '✅';
+  margin-right: 0.5rem;
+}
+
+/* Warning messages */
+[data-amplify-authenticator] [data-amplify-alert][data-variation="warning"] {
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: rgb(253, 224, 71);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(8px);
+}
+
+/* Footer */
+[data-amplify-authenticator] [data-amplify-footer] {
+  color: rgb(148, 163, 184);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 1.5rem 2rem 0;
+  padding: 1.5rem 0 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* Field groups */
+[data-amplify-authenticator] [data-amplify-field-group] {
+  margin-bottom: 1.25rem;
+}
+
+/* Password visibility toggle */
+[data-amplify-authenticator] button[aria-label*="password"] {
+  color: rgb(148, 163, 184);
+  transition: color var(--amplify-animations-duration-fast);
+}
+
+[data-amplify-authenticator] button[aria-label*="password"]:hover {
+  color: rgb(203, 213, 225);
+}
+
+/* Phone number field */
+[data-amplify-authenticator] [data-amplify-phone-number-field] {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(8px);
+}
+
+/* MFA code input */
+[data-amplify-authenticator] input[autocomplete="one-time-code"] {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.5rem;
+  background: rgba(30, 41, 59, 0.8);
+}
+
+/* Social provider buttons */
+[data-amplify-authenticator] button[data-amplify-socialProvider] {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  transition: all var(--amplify-animations-duration-medium) var(--amplify-animations-easing);
+  backdrop-filter: blur(8px);
+  margin-bottom: 0.75rem;
+  width: 100%;
+}
+
+[data-amplify-authenticator] button[data-amplify-socialProvider]:hover {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Loading spinner */
+[data-amplify-authenticator] [data-amplify-loader] {
+  border-color: rgba(96, 165, 250, 0.2);
+  border-top-color: rgb(96, 165, 250);
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Radio buttons and checkboxes */
+[data-amplify-authenticator] input[type="radio"],
+[data-amplify-authenticator] input[type="checkbox"] {
+  accent-color: rgb(37, 99, 235);
+}
+
+/* Field descriptions */
+[data-amplify-authenticator] [data-amplify-description] {
+  color: rgb(148, 163, 184);
+  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+}
+
+/* Password strength meter */
+[data-amplify-authenticator] [data-amplify-field-group__field-wrapper] meter {
+  width: 100%;
+  height: 0.375rem;
+  border-radius: 0.1875rem;
+  margin-top: 0.5rem;
+}
+
+/* Responsive design */
+@media (max-width: 640px) {
+  [data-amplify-authenticator] {
+    padding: 1rem;
+  }
+  
+  [data-amplify-authenticator] [data-amplify-container] {
+    max-width: 100%;
+    margin: 0;
+  }
+  
+  [data-amplify-authenticator] [data-amplify-router] {
+    padding: 1.5rem 1.5rem 1rem;
+  }
+  
+  [data-amplify-authenticator] [data-amplify-form] {
+    padding: 0 1.5rem 1.5rem;
+  }
+}
+
+/* Custom animations for form entrance */
+[data-amplify-authenticator] [data-amplify-container] {
+  animation: formSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes formSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Field focus animations */
+[data-amplify-authenticator] [data-amplify-field-group] {
+  position: relative;
+}
+
+[data-amplify-authenticator] input:focus + label,
+[data-amplify-authenticator] select:focus + label {
+  color: rgb(96, 165, 250);
+  transform: scale(0.95);
+}
+
+/* Add subtle glow effect to active elements */
+[data-amplify-authenticator] button[type="submit"]:focus,
+[data-amplify-authenticator] button[data-variation="primary"]:focus {
+  outline: none;
+  box-shadow: 
+    0 0 0 3px rgba(96, 165, 250, 0.2),
+    0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* Improve visual hierarchy */
+[data-amplify-authenticator] h1,
+[data-amplify-authenticator] h2,
+[data-amplify-authenticator] h3 {
+  color: white;
+  font-weight: 700;
+}
+
+/* Custom divider styling */
+[data-amplify-authenticator] [data-amplify-divider] {
+  background: rgba(255, 255, 255, 0.1);
+  height: 1px;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+[data-amplify-authenticator] [data-amplify-divider]::before {
+  content: 'or';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(15, 23, 42, 0.8);
+  color: rgb(148, 163, 184);
+  padding: 0 1rem;
+  font-size: 0.875rem;
+}
+
+/* Enhanced form field animations */
+[data-amplify-authenticator] [data-amplify-field-group] {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+[data-amplify-authenticator] input:focus + label {
+  color: rgb(96, 165, 250);
+  transform: translateY(-2px);
+}
+
+/* Password strength indicator */
+[data-amplify-authenticator] [data-amplify-field-group]:has(input[type="password"]) {
+  position: relative;
+}
+
+[data-amplify-authenticator] [data-amplify-field-group]:has(input[type="password"])::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    rgb(239, 68, 68) 0%, 
+    rgb(251, 191, 36) 33%, 
+    rgb(34, 197, 94) 100%);
+  border-radius: 1px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+[data-amplify-authenticator] input[type="password"]:focus + label + div::after {
+  opacity: 0.3;
+}
+
+/* Enhanced button states */
+[data-amplify-authenticator] button {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-amplify-authenticator] button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.1), 
+    transparent);
+  transition: left 0.6s ease;
+}
+
+[data-amplify-authenticator] button:hover::before {
+  left: 100%;
+}
+
+/* Floating label effect */
+[data-amplify-authenticator] .floating-label {
+  position: relative;
+}
+
+[data-amplify-authenticator] .floating-label input {
+  padding-top: 1.25rem;
+  padding-bottom: 0.5rem;
+}
+
+[data-amplify-authenticator] .floating-label label {
+  position: absolute;
+  top: 0.875rem;
+  left: 1rem;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  color: rgb(100, 116, 139);
+  font-size: 0.875rem;
+}
+
+[data-amplify-authenticator] .floating-label input:focus + label,
+[data-amplify-authenticator] .floating-label input:not(:placeholder-shown) + label {
+  top: 0.25rem;
+  font-size: 0.75rem;
+  color: rgb(96, 165, 250);
+}
+
+/* Social provider improvements */
+[data-amplify-authenticator] button[data-amplify-socialProvider] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-weight: 500;
+}
+
+[data-amplify-authenticator] button[data-amplify-socialProvider][data-provider="google"] {
+  border-color: rgba(66, 133, 244, 0.3);
+}
+
+[data-amplify-authenticator] button[data-amplify-socialProvider][data-provider="google"]:hover {
+  border-color: rgba(66, 133, 244, 0.5);
+  background: rgba(66, 133, 244, 0.1);
+}
+
+[data-amplify-authenticator] button[data-amplify-socialProvider][data-provider="amazon"] {
+  border-color: rgba(255, 153, 0, 0.3);
+}
+
+[data-amplify-authenticator] button[data-amplify-socialProvider][data-provider="amazon"]:hover {
+  border-color: rgba(255, 153, 0, 0.5);
+  background: rgba(255, 153, 0, 0.1);
+}
+
+/* Progressive disclosure for sign up */
+[data-amplify-authenticator] [data-amplify-router="signUp"] [data-amplify-field-group] {
+  animation: slideInUp 0.3s ease-out forwards;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form validation states */
+[data-amplify-authenticator] input:invalid {
+  border-color: rgba(239, 68, 68, 0.5);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+[data-amplify-authenticator] input:valid {
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+/* Loading states */
+[data-amplify-authenticator] button[data-loading="true"] {
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+[data-amplify-authenticator] button[data-loading="true"]::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Custom checkbox and radio styling */
+[data-amplify-authenticator] input[type="checkbox"],
+[data-amplify-authenticator] input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(30, 41, 59, 0.6);
+  border-radius: 4px;
+}
+
+[data-amplify-authenticator] input[type="radio"] {
+  border-radius: 50%;
+}
+
+[data-amplify-authenticator] input[type="checkbox"]:checked,
+[data-amplify-authenticator] input[type="radio"]:checked {
+  background: linear-gradient(135deg, rgb(37, 99, 235), rgb(147, 51, 234));
+  border-color: rgb(96, 165, 250);
+}
+
+/* Accessibility improvements */
+[data-amplify-authenticator] button:focus-visible {
+  outline: 2px solid rgb(96, 165, 250);
+  outline-offset: 2px;
+}
+
+[data-amplify-authenticator] input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.3);
+}
+
+/* Confirmation Code Screen Specific Styling */
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"],
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] {
+  background: transparent;
+}
+
+/* Confirmation code input styling */
+[data-amplify-authenticator] input[autocomplete="one-time-code"],
+[data-amplify-authenticator] input[name="confirmation_code"] {
+  background: rgba(30, 41, 59, 0.8);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  border-radius: 1rem;
+  padding: 1rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.25rem;
+  transition: all var(--amplify-animations-duration-medium) var(--amplify-animations-easing);
+  backdrop-filter: blur(12px);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+[data-amplify-authenticator] input[autocomplete="one-time-code"]:focus,
+[data-amplify-authenticator] input[name="confirmation_code"]:focus {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: rgb(96, 165, 250);
+  outline: none;
+  box-shadow: 
+    0 0 0 4px rgba(96, 165, 250, 0.15),
+    0 8px 24px rgba(96, 165, 250, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+[data-amplify-authenticator] input[autocomplete="one-time-code"]::placeholder,
+[data-amplify-authenticator] input[name="confirmation_code"]::placeholder {
+  color: rgb(100, 116, 139);
+  letter-spacing: 0.125rem;
+}
+
+/* Confirmation screen headers and text */
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] h1,
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] h1,
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] h2,
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] h2 {
+  color: white;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] p,
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] p {
+  color: rgb(203, 213, 225);
+  text-align: center;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+/* Resend code button */
+[data-amplify-authenticator] button[data-amplify-footer-action],
+[data-amplify-authenticator] button:has-text("Resend Code"),
+[data-amplify-authenticator] button[type="button"]:not([type="submit"]) {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgb(147, 197, 253);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all var(--amplify-animations-duration-medium) var(--amplify-animations-easing);
+  backdrop-filter: blur(8px);
+  width: 100%;
+  margin-top: 1rem;
+}
+
+[data-amplify-authenticator] button[data-amplify-footer-action]:hover,
+[data-amplify-authenticator] button:has-text("Resend Code"):hover,
+[data-amplify-authenticator] button[type="button"]:not([type="submit"]):hover {
+  background: rgba(30, 41, 59, 0.8);
+  border-color: rgba(147, 197, 253, 0.5);
+  color: rgb(191, 219, 254);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(147, 197, 253, 0.2);
+}
+
+/* Confirmation container specific styling */
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] [data-amplify-container],
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] [data-amplify-container] {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.5rem;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.4),
+    0 10px 40px rgba(59, 130, 246, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Add special glow effect for confirmation screens */
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] [data-amplify-container]::after,
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] [data-amplify-container]::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, 
+    rgba(37, 99, 235, 0.3), 
+    rgba(147, 51, 234, 0.3), 
+    rgba(37, 99, 235, 0.3));
+  border-radius: 1.5rem;
+  z-index: -1;
+  opacity: 0;
+  animation: confirmationGlow 3s ease-in-out infinite;
+}
+
+@keyframes confirmationGlow {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.5; }
+}
+
+/* Email masking styling */
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] code,
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] code {
+  background: rgba(96, 165, 250, 0.15);
+  color: rgb(147, 197, 253);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', monospace;
+  font-weight: 600;
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+
+/* Timer styling if present */
+[data-amplify-authenticator] [data-amplify-timer] {
+  color: rgb(251, 191, 36);
+  font-weight: 600;
+  text-align: center;
+  margin: 1rem 0;
+  padding: 0.5rem;
+  background: rgba(251, 191, 36, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 0.5rem;
+  backdrop-filter: blur(8px);
+}
+
+/* Field group spacing for confirmation screens */
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] [data-amplify-field-group],
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] [data-amplify-field-group] {
+  margin-bottom: 2rem;
+}
+
+/* Label styling for confirmation screens */
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] label,
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] label {
+  color: rgb(203, 213, 225);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  margin-bottom: 0.75rem;
+  display: block;
+  text-align: center;
+}
+
+/* Improve spacing for confirmation flow */
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] [data-amplify-form],
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] [data-amplify-form] {
+  padding: 0 2.5rem 2.5rem;
+}
+
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] [data-amplify-router],
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] [data-amplify-router] {
+  padding: 2.5rem 2.5rem 1rem;
+}
+
+/* Enhanced error messages for confirmation */
+[data-amplify-authenticator] [data-amplify-router="confirmSignUp"] [data-amplify-error],
+[data-amplify-authenticator] [data-amplify-router="confirmSignIn"] [data-amplify-error] {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: rgb(252, 165, 165);
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+  backdrop-filter: blur(12px);
+  font-size: 0.9375rem;
+  margin: 1rem 0;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+/* Dark mode specific adjustments */
+@media (prefers-color-scheme: dark) {
+  [data-amplify-authenticator] {
+    color-scheme: dark;
+  }
+}

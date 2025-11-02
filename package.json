@@ -1,0 +1,26 @@
+{
+  "name": "profitpilot",
+  "version": "1.0.0",
+  "description": "ProfitPilot - MSP Profitability and Analytics Dashboard",
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install && cd ../infrastructure && npm install",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build:frontend": "cd frontend && npm run build",
+    "deploy:backend": "cd backend && npm run deploy",
+    "deploy:infrastructure": "cd infrastructure && npm run deploy",
+    "seed:data": "node scripts/seed-dynamodb.js"
+  },
+  "keywords": [
+    "AWS",
+    "MSP",
+    "Analytics",
+    "Dashboard",
+    "Profitability"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.917.0",
+    "@aws-sdk/lib-dynamodb": "^3.917.0"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "ProfitPilot-Budgets": [
+    {
+      "DeleteRequest": {
+        "Key": {
+          "budgetId": {"S": "budget-001"},
+          "month": {"S": "2024-10"}
+        }
+      }
+    },
+    {
+      "DeleteRequest": {
+        "Key": {
+          "budgetId": {"S": "budget-002"},
+          "month": {"S": "2024-10"}
+        }
+      }
+    },
+    {
+      "DeleteRequest": {
+        "Key": {
+          "budgetId": {"S": "budget-003"},
+          "month": {"S": "2024-10"}
+        }
+      }
+    },
+    {
+      "DeleteRequest": {
+        "Key": {
+          "budgetId": {"S": "budget-004"},
+          "month": {"S": "2024-10"}
+        }
+      }
+    }
+  ]
+}

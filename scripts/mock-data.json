@@ -1,0 +1,76 @@
+{
+  "clients": [
+    {
+      "clientId": "client-001",
+      "clientName": "Acme Corporation",
+      "revenue": 45000,
+      "cost": 28000,
+      "margin": 17000,
+      "marginPercent": 37.8,
+      "industry": "Technology",
+      "status": "active"
+    },
+    {
+      "clientId": "client-002",
+      "clientName": "Global Services Inc",
+      "revenue": 62000,
+      "cost": 45000,
+      "margin": 17000,
+      "marginPercent": 27.4,
+      "industry": "Finance",
+      "status": "active"
+    },
+    {
+      "clientId": "client-003",
+      "clientName": "TechStart Solutions",
+      "revenue": 28000,
+      "cost": 25000,
+      "margin": 3000,
+      "marginPercent": 10.7,
+      "industry": "Consulting",
+      "status": "at-risk"
+    }
+  ],
+  "budgets": [
+    {
+      "budgetId": "budget-001",
+      "department": "Engineering",
+      "allocated": 150000,
+      "spent": 125000,
+      "remaining": 25000,
+      "utilizationPercent": 83.3,
+      "status": "warning"
+    },
+    {
+      "budgetId": "budget-002",
+      "department": "Marketing",
+      "allocated": 75000,
+      "spent": 82000,
+      "remaining": -7000,
+      "utilizationPercent": 109.3,
+      "status": "over-budget"
+    }
+  ],
+  "software": [
+    {
+      "softwareId": "sw-001",
+      "softwareName": "Microsoft 365",
+      "vendor": "Microsoft",
+      "licensesTotal": 100,
+      "licensesUsed": 85,
+      "utilizationPercent": 85.0,
+      "potentialSavings": 180,
+      "status": "optimized"
+    },
+    {
+      "softwareId": "sw-002",
+      "softwareName": "Salesforce CRM",
+      "vendor": "Salesforce",
+      "licensesTotal": 50,
+      "licensesUsed": 28,
+      "utilizationPercent": 56.0,
+      "potentialSavings": 1650,
+      "status": "under-utilized"
+    }
+  ]
+}

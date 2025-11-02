@@ -1,0 +1,26 @@
+{
+  "name": "profitpilot-backend",
+  "version": "1.0.0",
+  "description": "Backend Lambda functions for ProfitPilot",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest",
+    "deploy": "npm run build && cd ../infrastructure && cdk deploy"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.130",
+    "@types/node": "^20.10.0",
+    "@types/uuid": "^9.0.7",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.470.0",
+    "@aws-sdk/client-s3": "^3.470.0",
+    "@aws-sdk/client-sagemaker-runtime": "^3.470.0",
+    "@aws-sdk/lib-dynamodb": "^3.470.0",
+    "@aws-sdk/util-dynamodb": "^3.470.0",
+    "aws-xray-sdk-core": "^3.5.3",
+    "uuid": "^9.0.1"
+  }
+}

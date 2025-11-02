@@ -1,0 +1,12 @@
+{
+  "insightId": {"S": "insight-test-001"},
+  "createdAt": {"N": "1730500000000"},
+  "type": {"S": "cost-reduction"},
+  "severity": {"S": "high"},
+  "title": {"S": "High Budget Utilization Alert"},
+  "description": {"S": "Marketing department budget utilization reached 106% in February"},
+  "recommendation": {"S": "Review marketing spend and adjust budget allocation"},
+  "potentialImpact": {"S": "2000 USD monthly savings"},
+  "dataSource": {"S": "budgets"},
+  "ttl": {"N": "1764000000"}
+}
