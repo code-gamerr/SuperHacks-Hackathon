@@ -138,7 +138,7 @@ class ApiService {
 
   // Insights API
   async getInsights(type?: string, severity?: string) {
-    const params: unknown = {};
+    const params: Record<string, string> = {};
     if (type) params.type = type;
     if (severity) params.severity = severity;
     const response = await this.api.get('/insights', { params });
