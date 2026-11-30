@@ -95,7 +95,7 @@ export default function ReportsPage() {
           budgetUtilization: budgets.overallUtilization || 0,
           licenseSavings: software.totalPotentialSavings || 0
         },
-        clients: clients.map((c: unknown) => ({
+        clients: clients.map((c: { clientId: string; name: string; revenue: number; [key: string]: unknown }) => ({
           name: c.clientName,
           revenue: c.revenue,
           cost: c.cost,
@@ -212,7 +212,7 @@ export default function ReportsPage() {
               </tr>
             </thead>
             <tbody>
-              ${clients.map((c: unknown) => `
+              ${clients.map((c: { clientId: string; name: string; revenue: number; [key: string]: unknown }) => `
                 <tr>
                   <td>${c.clientName || 'Unknown'}</td>
                   <td>$${(c.revenue || 0).toLocaleString()}</td>

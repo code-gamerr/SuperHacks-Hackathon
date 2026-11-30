@@ -61,7 +61,7 @@ export default function ForecastPage() {
       // Transform the backend response to match frontend expectations
       if (data?.forecast && Array.isArray(data.forecast)) {
         console.log('Transforming forecast array, length:', data.forecast.length);
-        data.predictions = data.forecast.map((f: unknown) => ({
+        data.predictions = data.forecast.map((f: { month: string; predicted: number; confidence: { low: number; high: number }; [key: string]: unknown }) => ({
           month: f.month,
           predicted: f.predicted,
           upper: f.upperBound,
@@ -137,6 +137,7 @@ export default function ForecastPage() {
         intersect: false,
         callbacks: {
           label: function(context: unknown) {
+      const error = err as { response?: { data?: { message?: string } }; message?: string };
             let label = context.dataset.label || '';
             if (label) {
               label += ': ';
@@ -154,6 +155,7 @@ export default function ForecastPage() {
         beginAtZero: true,
         ticks: {
           callback: function(value: unknown) {
+      const error = err as { response?: { data?: { message?: string } }; message?: string };
             return '$' + value.toLocaleString();
           }
         }

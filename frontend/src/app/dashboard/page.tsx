@@ -167,7 +167,7 @@ function DashboardContent() {
       const totalCost = clients.reduce((sum: number, c: unknown) => sum + (c.cost || 0), 0);
       const totalMargin = totalRevenue - totalCost;
       const marginPercent = totalRevenue > 0 ? (totalMargin / totalRevenue) * 100 : 0;
-      const activeClients = clients.filter((c: unknown) => c.status === 'active').length;
+      const activeClients = clients.filter((c: { name: string; revenue: number; costs: number; profit: number; margin: number; [key: string]: unknown }) => c.status === 'active').length;
 
       // Load user-specific budgets data
       const budgetsData = await apiService.getBudgets();
