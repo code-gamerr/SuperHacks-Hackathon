@@ -102,8 +102,10 @@ export default function ReportsPage() {
           margin: c.margin,
           status: c.status
         })),
-        insights: insights.slice(0, 5).map((i: any) // eslint-disable-line => i.description || i.title),
-        recommendations: insights.slice(0, 5).map((i: any) // eslint-disable-line => i.recommendation)
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        insights: insights.slice(0, 5).map((i: any) => i.description || i.title),
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        recommendations: insights.slice(0, 5).map((i: any) => i.recommendation)
       };
 
       // Create blob and download
