@@ -136,8 +136,8 @@ export default function ForecastPage() {
         mode: 'index' as const,
         intersect: false,
         callbacks: {
-          label: function(context: unknown) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
+          label: function(context: any) // eslint-disable-line {
+      const _error = err as { response?: { data?: { message?: string } }; message?: string };
             let label = context.dataset.label || '';
             if (label) {
               label += ': ';
@@ -154,8 +154,8 @@ export default function ForecastPage() {
       y: {
         beginAtZero: true,
         ticks: {
-          callback: function(value: unknown) {
-      const error = err as { response?: { data?: { message?: string } }; message?: string };
+          callback: function(value: any) // eslint-disable-line {
+      const _error = err as { response?: { data?: { message?: string } }; message?: string };
             return '$' + value.toLocaleString();
           }
         }

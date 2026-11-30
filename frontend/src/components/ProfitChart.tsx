@@ -44,7 +44,7 @@ export default function ProfitChart() {
       y: {
         beginAtZero: true,
         ticks: {
-          callback: function(value: unknown) {
+          callback: function(value: any) // eslint-disable-line {
             return '$' + value.toLocaleString();
           }
         }

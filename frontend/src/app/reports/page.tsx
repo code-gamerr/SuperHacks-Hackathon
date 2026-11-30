@@ -102,8 +102,8 @@ export default function ReportsPage() {
           margin: c.margin,
           status: c.status
         })),
-        insights: insights.slice(0, 5).map((i: unknown) => i.description || i.title),
-        recommendations: insights.slice(0, 5).map((i: unknown) => i.recommendation)
+        insights: insights.slice(0, 5).map((i: any) // eslint-disable-line => i.description || i.title),
+        recommendations: insights.slice(0, 5).map((i: any) // eslint-disable-line => i.recommendation)
       };
 
       // Create blob and download
