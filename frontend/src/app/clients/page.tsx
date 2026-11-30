@@ -41,10 +41,11 @@ export default function ClientsPage() {
       
       setClients(clientsArray);
       setError(null);
-    } catch (err: any) {
+      } catch (err: unknown) {
       console.error('Full error object:', err);
-      console.error('Error response:', err.response);
-      const errorMsg = err.response?.data?.message || err.message || 'Failed to load clients';
+      const error = err as { response?: { data?: { message?: string } }; message?: string };
+      console.error('Error response:', error.response);
+      const errorMsg = error.response?.data?.message || error.message || 'Failed to load clients';
       setError(`Failed to load clients: ${errorMsg}`);
     } finally {
       setLoading(false);

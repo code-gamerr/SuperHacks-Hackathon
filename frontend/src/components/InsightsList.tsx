@@ -59,7 +59,7 @@ export default function InsightsList({ insights }: InsightsListProps) {
   );
 }
 
-function getSeverityColor(severity: string): string {
+function _getSeverityColor(severity: string): string {
   switch (severity) {
     case 'high':
       return '#ef4444';
@@ -72,7 +72,7 @@ function getSeverityColor(severity: string): string {
   }
 }
 
-function getSeverityBgColor(severity: string): string {
+function _getSeverityBgColor(severity: string): string {
   switch (severity) {
     case 'high':
       return '#fee2e2';

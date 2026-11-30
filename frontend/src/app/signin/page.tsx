@@ -2,12 +2,16 @@
 
 import { useState, useEffect } from 'react';
 import { Authenticator } from '@aws-amplify/ui-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 
 export default function SignInPage() {
   const [mounted, setMounted] = useState(false);
   const router = useRouter();
+  const hasAwsConfig = !!(
+    process.env.NEXT_PUBLIC_USER_POOL_ID && 
+    process.env.NEXT_PUBLIC_USER_POOL_CLIENT_ID
+  );
 
   useEffect(() => {
     setMounted(true);
@@ -17,6 +21,55 @@ export default function SignInPage() {
     return (
       <div className="min-h-screen bg-slate-900 flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-400"></div>
+      </div>
+    );
+  }
+
+  // If AWS Cognito is not configured, show a message and redirect to demo
+  if (!hasAwsConfig) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 relative overflow-hidden flex items-center justify-center p-4">
+        <div className="absolute inset-0 overflow-hidden">
+          <motion.div 
+            animate={{ 
+              x: [0, 100, 0],
+              y: [0, -100, 0],
+              scale: [1, 1.1, 1]
+            }}
+            transition={{ 
+              duration: 20,
+              repeat: Infinity,
+              ease: "linear"
+            }}
+            className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl"
+          />
+        </div>
+        
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="relative z-10 bg-slate-800/30 backdrop-blur-xl border border-white/10 rounded-2xl p-8 max-w-md w-full text-center"
+        >
+          <div className="text-6xl mb-4">🔒</div>
+          <h1 className="text-2xl font-bold text-white mb-4">AWS Cognito Not Configured</h1>
+          <p className="text-slate-300 mb-6">
+            To use real authentication, configure your AWS Cognito credentials in environment variables.
+          </p>
+          <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4 mb-6 text-left">
+            <p className="text-sm text-slate-300 mb-2">Required variables:</p>
+            <code className="text-xs text-blue-300 block">NEXT_PUBLIC_USER_POOL_ID</code>
+            <code className="text-xs text-blue-300 block">NEXT_PUBLIC_USER_POOL_CLIENT_ID</code>
+          </div>
+          <button
+            onClick={() => router.push('/demo')}
+            className="w-full bg-gradient-to-r from-green-600 to-emerald-600 text-white px-6 py-3 rounded-lg font-medium hover:shadow-lg transition-all"
+          >
+            🎮 Continue to Demo Mode
+          </button>
+          <p className="text-xs text-slate-500 mt-4">
+            Demo mode uses mock data and doesn&apos;t require any setup
+          </p>
+        </motion.div>
       </div>
     );
   }
@@ -106,6 +159,16 @@ export default function SignInPage() {
                 Start your free trial
               </button>
             </p>
+            
+            <div className="mb-4">
+              <button 
+                onClick={() => router.push('/demo')}
+                className="bg-gradient-to-r from-green-600 to-emerald-600 text-white px-6 py-2 rounded-lg font-medium hover:shadow-lg transition-all flex items-center justify-center gap-2 mx-auto"
+              >
+                🎮 <span>Try Demo Mode</span>
+                <span className="text-xs bg-white/20 px-2 py-0.5 rounded">No Login Required</span>
+              </button>
+            </div>
             
             {/* Trust indicators */}
             <div className="flex justify-center items-center gap-4 text-xs text-slate-500">
@@ -290,7 +353,7 @@ export default function SignInPage() {
           socialProviders={['google']}
           signUpAttributes={['email', 'given_name', 'family_name']}
         >
-          {({ signOut, user }) => (
+          {({ signOut, user: _user }) => (
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

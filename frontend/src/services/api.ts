@@ -77,12 +77,12 @@ class ApiService {
     return response.data;
   }
 
-  async createClient(data: any) {
+  async createClient(data: unknown) {
     const response = await this.api.post('/clients', data);
     return response.data;
   }
 
-  async updateClient(clientId: string, data: any) {
+  async updateClient(clientId: string, data: unknown) {
     const response = await this.api.put(`/clients/${clientId}`, data);
     return response.data;
   }
@@ -94,7 +94,7 @@ class ApiService {
 
   // Budgets API
   async getBudgets(month?: string, department?: string) {
-    const params: any = {};
+    const params: Record<string, string> = {};
     if (month) params.month = month;
     if (department) params.department = department;
     const response = await this.api.get('/budgets', { params });
@@ -106,12 +106,12 @@ class ApiService {
     return response.data;
   }
 
-  async createBudget(data: any) {
+  async createBudget(data: unknown) {
     const response = await this.api.post('/budgets', data);
     return response.data;
   }
 
-  async updateBudget(budgetId: string, data: any) {
+  async updateBudget(budgetId: string, data: unknown) {
     const response = await this.api.put(`/budgets/${budgetId}`, data);
     return response.data;
   }
@@ -123,7 +123,7 @@ class ApiService {
     return response.data.licenses || response.data;
   }
 
-  async createSoftware(data: any) {
+  async createSoftware(data: unknown) {
     const response = await this.api.post('/software', data);
     return response.data;
   }
@@ -138,7 +138,7 @@ class ApiService {
 
   // Insights API
   async getInsights(type?: string, severity?: string) {
-    const params: any = {};
+    const params: Record<string, string> = {};
     if (type) params.type = type;
     if (severity) params.severity = severity;
     const response = await this.api.get('/insights', { params });
@@ -162,7 +162,7 @@ class ApiService {
   }
 
   // User Profile / Onboarding API
-  async saveOnboardingData(data: any) {
+  async saveOnboardingData(data: unknown) {
     const response = await this.api.post('/user/onboarding', data);
     return response.data;
   }
@@ -172,7 +172,7 @@ class ApiService {
     return response.data;
   }
 
-  async updateUserProfile(data: any) {
+  async updateUserProfile(data: unknown) {
     const response = await this.api.put('/user/profile', data);
     return response.data;
   }

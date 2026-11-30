@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "frontend/package.json",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "frontend/$1"
+    }
+  ],
+  "env": {
+    "NEXT_PUBLIC_API_URL": "@profitpilot-api-url",
+    "NEXT_PUBLIC_USER_POOL_ID": "@profitpilot-user-pool-id",
+    "NEXT_PUBLIC_USER_POOL_CLIENT_ID": "@profitpilot-user-pool-client-id",
+    "NEXT_PUBLIC_REGION": "us-east-1"
+  },
+  "build": {
+    "env": {
+      "NEXT_PUBLIC_API_URL": "@profitpilot-api-url",
+      "NEXT_PUBLIC_USER_POOL_ID": "@profitpilot-user-pool-id",
+      "NEXT_PUBLIC_USER_POOL_CLIENT_ID": "@profitpilot-user-pool-client-id",
+      "NEXT_PUBLIC_REGION": "us-east-1"
+    }
+  }
+}

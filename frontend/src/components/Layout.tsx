@@ -19,7 +19,7 @@ import ParticleBackground from './ParticleBackground';
 
 interface LayoutProps {
   children: ReactNode;
-  user: any;
+  user: unknown;
   signOut: () => void;
 }
 
@@ -155,7 +155,8 @@ export default function Layout({ children, user, signOut }: LayoutProps) {
                   <div>
                     <div className="text-xs text-slate-500">Signed in as</div>
                     <div className="text-sm font-semibold text-white">
-                      {user?.username || user?.signInDetails?.loginId || 'User'}
+                      {(user as { username?: string })?.username || 
+                       (user as { signInDetails?: { loginId?: string } })?.signInDetails?.loginId || 'User'}
                     </div>
                   </div>
                   <motion.button

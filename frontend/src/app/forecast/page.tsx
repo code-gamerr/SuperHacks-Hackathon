@@ -38,6 +38,7 @@ interface ForecastData {
 
 export default function ForecastPage() {
   const { user, signOut } = useAuthenticator((context) => [context.user]);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const [forecast, setForecast] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -61,7 +62,7 @@ export default function ForecastPage() {
       // Transform the backend response to match frontend expectations
       if (data?.forecast && Array.isArray(data.forecast)) {
         console.log('Transforming forecast array, length:', data.forecast.length);
-        data.predictions = data.forecast.map((f: any) => ({
+        data.predictions = data.forecast.map((f: { month: string; predicted: number; confidence: { low: number; high: number }; [key: string]: unknown }) => ({
           month: f.month,
           predicted: f.predicted,
           upper: f.upperBound,
@@ -136,6 +137,7 @@ export default function ForecastPage() {
         mode: 'index' as const,
         intersect: false,
         callbacks: {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           label: function(context: any) {
             let label = context.dataset.label || '';
             if (label) {
@@ -153,6 +155,7 @@ export default function ForecastPage() {
       y: {
         beginAtZero: true,
         ticks: {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           callback: function(value: any) {
             return '$' + value.toLocaleString();
           }

@@ -75,8 +75,14 @@ export default function ReportsPage() {
       const insights = Array.isArray(insightsData) ? insightsData : (insightsData.insights || []);
 
       // Calculate summary from real data
-      const totalRevenue = clients.reduce((sum: number, c: any) => sum + (c.revenue || 0), 0);
-      const totalCost = clients.reduce((sum: number, c: any) => sum + (c.cost || 0), 0);
+      const totalRevenue = clients.reduce((sum: number, c: unknown) => {
+        const client = c as { revenue?: number };
+        return sum + (client.revenue || 0);
+      }, 0);
+      const totalCost = clients.reduce((sum: number, c: unknown) => {
+        const client = c as { cost?: number };
+        return sum + (client.cost || 0);
+      }, 0);
       const netMargin = totalRevenue - totalCost;
       const marginPercent = totalRevenue > 0 ? (netMargin / totalRevenue) * 100 : 0;
 
@@ -95,15 +101,21 @@ export default function ReportsPage() {
           budgetUtilization: budgets.overallUtilization || 0,
           licenseSavings: software.totalPotentialSavings || 0
         },
-        clients: clients.map((c: any) => ({
+        clients: clients.map((c: { clientId: string; name: string; revenue: number; [key: string]: unknown }) => ({
           name: c.clientName,
           revenue: c.revenue,
           cost: c.cost,
           margin: c.margin,
           status: c.status
         })),
-        insights: insights.slice(0, 5).map((i: any) => i.description || i.title),
-        recommendations: insights.slice(0, 5).map((i: any) => i.recommendation)
+        insights: insights.slice(0, 5).map((i: unknown) => {
+          const insight = i as { description?: string; title?: string };
+          return insight.description || insight.title || '';
+        }),
+        recommendations: insights.slice(0, 5).map((i: unknown) => {
+          const insight = i as { recommendation?: string };
+          return insight.recommendation || '';
+        })
       };
 
       // Create blob and download
@@ -138,8 +150,14 @@ export default function ReportsPage() {
       const insights = Array.isArray(insightsData) ? insightsData : (insightsData.insights || []);
 
       // Calculate summary from real data
-      const totalRevenue = clients.reduce((sum: number, c: any) => sum + (c.revenue || 0), 0);
-      const totalCost = clients.reduce((sum: number, c: any) => sum + (c.cost || 0), 0);
+      const totalRevenue = clients.reduce((sum: number, c: unknown) => {
+        const client = c as { revenue?: number };
+        return sum + (client.revenue || 0);
+      }, 0);
+      const totalCost = clients.reduce((sum: number, c: unknown) => {
+        const client = c as { cost?: number };
+        return sum + (client.cost || 0);
+      }, 0);
       const netMargin = totalRevenue - totalCost;
       const marginPercent = totalRevenue > 0 ? (netMargin / totalRevenue) * 100 : 0;
 
@@ -212,7 +230,7 @@ export default function ReportsPage() {
               </tr>
             </thead>
             <tbody>
-              ${clients.map((c: any) => `
+              ${clients.map((c: { clientId: string; name: string; revenue: number; [key: string]: unknown }) => `
                 <tr>
                   <td>${c.clientName || 'Unknown'}</td>
                   <td>$${(c.revenue || 0).toLocaleString()}</td>
@@ -225,18 +243,24 @@ export default function ReportsPage() {
           </table>
 
           <h2>💡 Key Insights</h2>
-          ${insights.slice(0, 5).map((i: any, idx: number) => `
-            <div class="insight">
-              <strong>${idx + 1}.</strong> ${i.description || i.title}
-            </div>
-          `).join('')}
+          ${insights.slice(0, 5).map((i: unknown, idx: number) => {
+            const insight = i as { description?: string; title?: string };
+            return `
+              <div class="insight">
+                <strong>${idx + 1}.</strong> ${insight.description || insight.title || 'N/A'}
+              </div>
+            `;
+          }).join('')}
 
           <h2>🎯 Recommendations</h2>
-          ${insights.slice(0, 5).map((i: any, idx: number) => `
-            <div class="recommendation">
-              <strong>${idx + 1}.</strong> ${i.recommendation}
-            </div>
-          `).join('')}
+          ${insights.slice(0, 5).map((i: unknown, idx: number) => {
+            const insight = i as { recommendation?: string };
+            return `
+              <div class="recommendation">
+                <strong>${idx + 1}.</strong> ${insight.recommendation || 'N/A'}
+              </div>
+            `;
+          }).join('')}
 
           <div class="footer">
             <p><strong>ProfitPilot</strong> - AI-Powered Business Intelligence Platform</p>
