@@ -6,6 +6,7 @@ import '@aws-amplify/ui-react/styles.css';
 import './auth-theme.css';
 import AmplifyProvider from '@/components/AmplifyProvider';
 import { Authenticator } from '@aws-amplify/ui-react';
+import { DemoProvider } from '@/contexts/DemoContext';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -17,11 +18,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <AmplifyProvider>
-          <Authenticator.Provider>
-            {children}
-          </Authenticator.Provider>
-        </AmplifyProvider>
+        <DemoProvider>
+          <AmplifyProvider>
+            <Authenticator.Provider>
+              {children}
+            </Authenticator.Provider>
+          </AmplifyProvider>
+        </DemoProvider>
       </body>
     </html>
   );
