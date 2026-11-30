@@ -38,7 +38,8 @@ interface ForecastData {
 
 export default function ForecastPage() {
   const { user, signOut } = useAuthenticator((context) => [context.user]);
-  const [forecast, setForecast] = useState<unknown>(null);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const [forecast, setForecast] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [timeframe, setTimeframe] = useState<'3' | '6' | '12'>('6');
