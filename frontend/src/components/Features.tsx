@@ -89,7 +89,7 @@ export default function Features() {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8"
         >
-          {features.map((feature, index) => {
+          {features.map((feature, _index) => {
             const Icon = feature.icon;
             return (
               <motion.div key={feature.title} variants={itemVariants}>

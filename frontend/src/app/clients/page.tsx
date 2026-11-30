@@ -41,7 +41,7 @@ export default function ClientsPage() {
       
       setClients(clientsArray);
       setError(null);
-    } catch (err: any) {
+      } catch (err: unknown) {
       console.error('Full error object:', err);
       console.error('Error response:', err.response);
       const errorMsg = err.response?.data?.message || err.message || 'Failed to load clients';

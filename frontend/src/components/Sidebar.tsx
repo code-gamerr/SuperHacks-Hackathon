@@ -29,7 +29,7 @@ export default function Sidebar() {
     router.push("/forecast");
   };
 
-  const handleReports = () => {
+  const _handleReports = () => {
     router.push("/reports");
   };
 

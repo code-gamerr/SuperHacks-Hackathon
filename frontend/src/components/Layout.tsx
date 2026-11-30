@@ -19,7 +19,7 @@ import ParticleBackground from './ParticleBackground';
 
 interface LayoutProps {
   children: ReactNode;
-  user: any;
+  user: unknown;
   signOut: () => void;
 }
 

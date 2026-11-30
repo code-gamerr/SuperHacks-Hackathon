@@ -38,7 +38,7 @@ interface ForecastData {
 
 export default function ForecastPage() {
   const { user, signOut } = useAuthenticator((context) => [context.user]);
-  const [forecast, setForecast] = useState<any>(null);
+  const [forecast, setForecast] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [timeframe, setTimeframe] = useState<'3' | '6' | '12'>('6');
@@ -61,7 +61,7 @@ export default function ForecastPage() {
       // Transform the backend response to match frontend expectations
       if (data?.forecast && Array.isArray(data.forecast)) {
         console.log('Transforming forecast array, length:', data.forecast.length);
-        data.predictions = data.forecast.map((f: any) => ({
+        data.predictions = data.forecast.map((f: unknown) => ({
           month: f.month,
           predicted: f.predicted,
           upper: f.upperBound,
@@ -136,7 +136,7 @@ export default function ForecastPage() {
         mode: 'index' as const,
         intersect: false,
         callbacks: {
-          label: function(context: any) {
+          label: function(context: unknown) {
             let label = context.dataset.label || '';
             if (label) {
               label += ': ';
@@ -153,7 +153,7 @@ export default function ForecastPage() {
       y: {
         beginAtZero: true,
         ticks: {
-          callback: function(value: any) {
+          callback: function(value: unknown) {
             return '$' + value.toLocaleString();
           }
         }

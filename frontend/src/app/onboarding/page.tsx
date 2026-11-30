@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
-import { Authenticator, useAuthenticator } from '@aws-amplify/ui-react';
+import { useAuthenticator } from '@aws-amplify/ui-react';
 import AuthWrapper from '@/components/AuthWrapper';
 import { 
   Building2, 
@@ -64,7 +64,7 @@ function OnboardingContent() {
   const [currentStep, setCurrentStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const totalSteps = 7; // Increased from 6 to 7 (added review step)
-  const [showReview, setShowReview] = useState(false);
+  const [_showReview, setShowReview] = useState(false);
 
   const [formData, setFormData] = useState<CompanyData>({
     companyName: '',

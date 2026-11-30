@@ -69,7 +69,7 @@ export default function InsightsPage() {
     }
   };
 
-  const totalValue = 0; // Insights don't have a numeric potentialValue field
+  const _totalValue = 0; // Insights don't have a numeric potentialValue field
   const highCount = insights.filter(i => i.severity === 'high').length;
   const mediumCount = insights.filter(i => i.severity === 'medium').length;
 
