@@ -52,6 +52,24 @@ interface UserProfile {
   domainMappings: string[];
 }
 
+interface Client {
+  revenue: number;
+  cost: number;
+  status: string;
+  [key: string]: unknown;
+}
+
+interface Budget {
+  allocated: number;
+  spent: number;
+  [key: string]: unknown;
+}
+
+interface License {
+  potentialSavings: number;
+  [key: string]: unknown;
+}
+
 function DashboardContent() {
   const router = useRouter();
   const { user, signOut } = useAuthenticator((context) => [context.user]);
@@ -163,23 +181,41 @@ function DashboardContent() {
       console.log('Clients Data for user:', user?.username, clientsData);
       const clients = Array.isArray(clientsData) ? clientsData : (clientsData.clients || []);
       
-      const totalRevenue = clients.reduce((sum: number, c: any) => sum + ((c as any).revenue || 0), 0); // eslint-disable-line
-      const totalCost = clients.reduce((sum: number, c: any) => sum + ((c as any).cost || 0), 0); // eslint-disable-line
+      const totalRevenue = clients.reduce((sum: number, c: unknown) => {
+        const client = c as Client;
+        return sum + (client.revenue || 0);
+      }, 0);
+      const totalCost = clients.reduce((sum: number, c: unknown) => {
+        const client = c as Client;
+        return sum + (client.cost || 0);
+      }, 0);
       const totalMargin = totalRevenue - totalCost;
       const marginPercent = totalRevenue > 0 ? (totalMargin / totalRevenue) * 100 : 0;
-      const activeClients = clients.filter((c: { name: string; revenue: number; costs: number; profit: number; margin: number; [key: string]: unknown }) => c.status === 'active').length;
+      const activeClients = clients.filter((c: unknown) => {
+        const client = c as Client;
+        return client.status === 'active';
+      }).length;
 
       // Load user-specific budgets data
       const budgetsData = await apiService.getBudgets();
       const budgets = Array.isArray(budgetsData) ? budgetsData : [];
-      const totalAllocated = budgets.reduce((sum: number, b: any) => sum + ((b as any).allocated || 0), 0); // eslint-disable-line
-      const totalSpent = budgets.reduce((sum: number, b: any) => sum + ((b as any).spent || 0), 0); // eslint-disable-line
+      const totalAllocated = budgets.reduce((sum: number, b: unknown) => {
+        const budget = b as Budget;
+        return sum + (budget.allocated || 0);
+      }, 0);
+      const totalSpent = budgets.reduce((sum: number, b: unknown) => {
+        const budget = b as Budget;
+        return sum + (budget.spent || 0);
+      }, 0);
       const budgetUtilization = totalAllocated > 0 ? (totalSpent / totalAllocated) * 100 : 0;
 
       // Load user-specific software data
       const softwareData = await apiService.getSoftware();
       const licenses = Array.isArray(softwareData) ? softwareData : [];
-      const licenseSavings = licenses.reduce((sum: number, l: any) => sum + ((l as any).potentialSavings || 0), 0); // eslint-disable-line
+      const licenseSavings = licenses.reduce((sum: number, l: unknown) => {
+        const license = l as License;
+        return sum + (license.potentialSavings || 0);
+      }, 0);
 
       setStats({
         totalRevenue,

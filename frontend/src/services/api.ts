@@ -94,7 +94,7 @@ class ApiService {
 
   // Budgets API
   async getBudgets(month?: string, department?: string) {
-    const params: unknown = {};
+    const params: Record<string, string> = {};
     if (month) params.month = month;
     if (department) params.department = department;
     const response = await this.api.get('/budgets', { params });
